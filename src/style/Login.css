@@ -1,0 +1,45 @@
+.loginbox{
+    background-color: rgb(255, 255, 255);
+    display: inline-block;
+    width: 450px;
+    padding-left: 30px;
+}
+body{
+    background-image: url(../img/backgroundimage.jpg); 
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding-top: 90px;
+    padding-left: 50%;
+}
+a{
+    margin-left: 40%;
+    color: blue;
+}
+
+.loginbox .inputfield{
+    border-radius: 10px;
+    border: 1px solid #cfc6c6;
+    width: 400px;
+    height: 35px;
+    margin-bottom: 20px;
+    padding-left: 15px;
+}
+
+
+
+button{
+    border-radius: 10px;
+    border: 1px solid #cfc6c6;
+    width: 418px;
+    height: 40px;
+    font-size: 16px;
+    padding-left: 15px;
+    color: white;
+    text-align: center;
+    margin-top: 20px;
+    background-color: #c3c3cc;
+   
+}
+.signin{
+    background-color: rgb(62, 62, 212);
+}
