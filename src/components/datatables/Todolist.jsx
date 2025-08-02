@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useListPostsQuery } from '../../store/admin/todo/api'
-
+import '../../style/Admin.css'
 const PostList = () => {
   const [page, setPage] = useState(1)
   const { data: posts, isLoading, isFetching } = useListPostsQuery(page)
@@ -21,26 +21,26 @@ const PostList = () => {
     <div className="post-container">
       <h2>Product List</h2>
       <table className="tableclass">
-        <thead>
-          <tr>
-            <th>Title</th>
-            {/* <th>state</th> */}
-            <th>Price ($)</th>
-          </tr>
-        </thead>
         <tbody>
-          {productList.map((product, index) => (
-            <tr key={index}>
+          <tr>
+            <td className='fw-bolder'>title</td>
+            <td className='fw-bolder'>state</td>
+            <td className='fw-bolder'>price</td>
+          </tr>
+          {productList.map((product, productIndex) =>
+            product.prices?.map((prices, priceIndex) => (
+              <tr key={`${productIndex}-${priceIndex}`}>
+                <td>{priceIndex === 0 ? product.title : ''}</td>
+                <td>{prices.state}</td>
+                <td>{prices.price}</td>
+              </tr>
+            ))
+          )}
 
-              <td>{product.title}</td>
-              {/* <td>{product.price?.state}</td> */}
-              <td>{product.price?.price}</td>
-            </tr>
-          ))}
         </tbody>
       </table>
 
-      <div className="pagination-buttons" style={{ marginTop: '10px' }}>
+      <div className="pagination-buttons" style={{ marginTop: '10px', float: 'right', marginRight: '50px' }}>
         <button
           onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
           disabled={page === 1 || isFetching}
@@ -48,7 +48,7 @@ const PostList = () => {
           Previous
         </button>
 
-        <span>Page: {page}</span>
+        <span>Page:{page}</span>
 
         <button
           onClick={() => setPage((prev) => prev + 1)}

@@ -45,7 +45,7 @@ const TodoApp = () => {
 
     return (
         <div>
-            <div className='mt-5'>
+            <div className='mt-5 todo form'>
                 <h2>Add New Product</h2>
                 <form className="product-form" onSubmit={addProduct}>
                     <input type="text" name="title" placeholder="Product Title" value={title} onChange={handleInputChange} required />
@@ -55,8 +55,8 @@ const TodoApp = () => {
                             <input type="number" name="price" placeholder="Product Price" value={newproduct.price} onChange={(e) => handleFormChange(index, e)} required />
                         </div>
                     ))}
-                    <button type="submit">Add Product</button>
-                    <button onClick={addstate}>add state</button>
+                    <button className='btn' type="submit">Add Product</button>
+                    <button className='btn ms-3' onClick={addstate}>add state</button>
                 </form>
             </div>
         </div>

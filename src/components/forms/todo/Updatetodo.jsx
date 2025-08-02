@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useUpdatePostMutation } from '../../../store/admin/todo/api';
 const Updatetodo = () => {
-    const [updateProduct, setUpdateProduct] = useState({ currentTitle: '', newTitle: '', newPrice: '' });
+    const [updateProduct, setUpdateProduct] = useState({ currentTitle: '', currentState: '', newPrice: '', newState: '', newTitle: '' });
     const [updatePost] = useUpdatePostMutation();
 
     const handleUpdateChange = (e) => {
@@ -13,12 +13,15 @@ const Updatetodo = () => {
         try {
             const response = await updatePost({
                 currentTitle: updateProduct.currentTitle,
-                newtitle: updateProduct.newTitle,
-                newprice: updateProduct.newPrice,
+                currentState: updateProduct.currentState,
+
+                newTitle: updateProduct.newTitle,
+                newState: updateProduct.newState,
+                newPrice: updateProduct.newPrice
             }).unwrap();
             if (response?.success) {
                 alert('Product updaeted successfully!');
-                setUpdateProduct({ currentTitle: '', newTitle: '', newPrice: '' });
+                setUpdateProduct({ currentTitle: '', currentState: '', newState: '', newTitle: '', newPrice: '' });
             }
             else {
                 alert("product not matched");
@@ -33,13 +36,17 @@ const Updatetodo = () => {
     return (
         <div>
 
-            <div className='mt-5'>
+            <div className='mt-5 todo form'>
                 <h2>Update Product</h2>
                 <form className="product-form" onSubmit={updateProductSubmit}>
-                    <input type="text" name="currentTitle" placeholder="Current Title" value={updateProduct.currentTitle} onChange={handleUpdateChange} required />
-                    <input type="text" name="newTitle" placeholder="New Title" value={updateProduct.newTitle} onChange={handleUpdateChange} required />
-                    <input type="number" name="newPrice" placeholder="New Price" value={updateProduct.newPrice} onChange={handleUpdateChange} required />
-                    <button type="submit">Update Product</button>
+                    <input type="text" name="currentTitle" placeholder="Current Title" value={updateProduct.currentTitle} onChange={handleUpdateChange} />
+                    <input type="text" name="currentState" placeholder="Current state" value={updateProduct.currentState} onChange={handleUpdateChange} />
+
+                    <input type="text" name="newTitle" placeholder="New Title" value={updateProduct.newTitle} onChange={handleUpdateChange} />
+                    <input type="text" name="newState" placeholder="New State" value={updateProduct.newState} onChange={handleUpdateChange} />
+                    <input type="text" name="newPrice" placeholder="New Price" value={updateProduct.newPrice} onChange={handleUpdateChange} />
+                    <br />
+                    <button className='btn' type="submit">Update Product</button>
                 </form>
             </div>
         </div>

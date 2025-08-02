@@ -37,28 +37,45 @@ app.put('/update/_title', async (req, res) => {
     const db = await dbconnection();
     const collection = db.collection('products');
 
-    const currentTitle = req.body.currentTitle;
-    const { newtitle, newprice } = req.body;
+    const { currentTitle, currentState, newTitle, newState, newPrice } = req.body;
 
-    const result = await collection.updateOne(
-        { title: currentTitle },
-        { $set: { title: newtitle, price: newprice } }
-    );
+    try {
+        const result = await collection.updateOne(
+            {
+                title: currentTitle,
+                "prices.state": currentState,
 
-    if (result.modifiedCount > 0) {
-        res.json({ success: true, message: "Product updated successfully" });
-    } else {
-        res.json({ success: false, message: "Product not found or already has the same data" });
+
+            },
+            {
+                $set: {
+                    title: newTitle,
+                    "prices.$.state": newState,
+                    "prices.$.price": newPrice
+                }
+            }
+        );
+
+        if (result.modifiedCount > 0) {
+            res.json({ success: true, message: "Product updated successfully" });
+        } else {
+            res.json({ success: false, message: "Product not found or already has the same data" });
+        }
+    } catch (error) {
+        console.error('Update failed:', error);
+        res.status(500).json({ success: false, message: "Internal server error" });
     }
-
 });
 
-app.delete('/delete/_title', async (req, res) => {
+
+
+
+app.delete('/delete/_title&_state', async (req, res) => {
 
     const db = await dbconnection();
     const collection = db.collection('products');
-    const { deleteTitle } = req.body;
-    const result = await collection.deleteOne({ title: deleteTitle });
+    const { deleteTitle,deleteState } = req.body;
+    const result = await collection.deleteOne({ title: deleteTitle,state: deleteState  });
 
     if (result.deletedCount > 0) {
         res.json({ success: true, message: "Product deleted successfully" });

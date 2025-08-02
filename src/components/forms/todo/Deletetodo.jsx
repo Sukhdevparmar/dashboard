@@ -12,7 +12,7 @@ const Deletetodo = () => {
                 alert("delete succusfully");
                 setDeleteTitle('');
             }
-            else{
+            else {
                 alert("product not matched");
             }
         }
@@ -30,13 +30,13 @@ const Deletetodo = () => {
 
     return (
         <div>
-            <div className='mt-5'>
+            <div className='mt-5 todo form'>
                 <h2>Delete Product</h2>
                 <form className="product-form delete-form" onSubmit={deleteProductSubmit}>
                     <div className="form-group">
                         <label htmlFor="deleteTitle">Enter Product Title to delete:</label>
-                        <input type="text" id="deleteTitle" placeholder="e.g. belt" value={deleteTitle} onChange={handleDeleteChange} required />
-                        <button type="submit" className="delete-button">Delete Product</button>
+                        <input type="text" id="deleteTitle" placeholder="e.g. belt" value={deleteTitle} onChange={handleDeleteChange} required /><br />
+                        <button type="submit" className="delete-button btn">Delete Product</button>
                     </div>
                 </form>
             </div>

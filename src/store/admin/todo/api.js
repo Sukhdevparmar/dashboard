@@ -24,10 +24,10 @@ export const api = createApi({
       invalidatesTags: ['Product'],
     }),
     updatePost: build.mutation({
-      query: ({ currentTitle, newtitle, newprice }) => ({
+      query: ({ currentTitle, newTitle, currentState, newState, newPrice }) => ({
         url: `${BASE_URL}/update/_title`,
         method: 'PUT',
-        body: { currentTitle, newtitle, newprice },
+        body: { currentTitle, newTitle, currentState, newState, newPrice },
         headers: {
           'Content-Type': 'application/json',
         },
