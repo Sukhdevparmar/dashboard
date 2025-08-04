@@ -1,9 +1,8 @@
 const { MongoClient } = require('mongodb');
-
 require('dotenv').config();
 
-const url = process.env.MONGO_URI;
-const database = process.env.DB_NAME;
+const url = process.env.MONGODB_URL;
+const database = process.env.MONGODB_DB;
 
 async function dbconnection() {
     const client = new MongoClient(url);

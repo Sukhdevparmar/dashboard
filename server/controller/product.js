@@ -1,18 +1,7 @@
-const express = require('express');
-const dbconnection = require('./connection');
-const cors = require('cors');
-
-const mongoose = require('mongoose');
+const dbconnection = require('../connection/connection');
 
 
-mongoose.connect('mongodb://localhost:27017');
-
-const app = express();
-
-app.use(express.json());
-app.use(cors());
-
-app.get('/bashboard_products', async (req, resp) => {
+exports.displayProduct = async (req, resp) => {
     let db = await dbconnection();
     let collection = db.collection('products');
 
@@ -22,18 +11,18 @@ app.get('/bashboard_products', async (req, resp) => {
 
     const data = await collection.find().skip(skip).limit(limit).toArray();
     resp.send(data);
-});
+};
 
-app.post('/insert', async (req, resp) => {
+exports.insertProduct = async (req, resp) => {
     let db = await dbconnection();
     let collection = db.collection('products');
 
     const result = await collection.insertOne(req.body);
 
     resp.send(result);
-});
+};
 
-app.put('/update/_title', async (req, res) => {
+exports.updateProducts = async (req, res) => {
     const db = await dbconnection();
     const collection = db.collection('products');
 
@@ -65,12 +54,12 @@ app.put('/update/_title', async (req, res) => {
         console.error('Update failed:', error);
         res.status(500).json({ success: false, message: "Internal server error" });
     }
-});
+};
 
 
 
 
-app.delete('/delete/_title', async (req, res) => {
+exports.deleteProducts = async (req, res) => {
 
     const db = await dbconnection();
     const collection = db.collection('products');
@@ -83,50 +72,4 @@ app.delete('/delete/_title', async (req, res) => {
         res.json({ success: false, message: "Product not found" });
     }
 
-});
-
-
-// app.post('/register', (req, res) => {
-
-
-//     const { email, password } = req.body;
-//     FormDataModel.findOne({ email: email })
-//         .then(user => {
-//             if (user) {
-//                 res.json("Already registered")
-//             }
-//             else {
-//                 FormDataModel.create(req.body)
-//                     .then(log_reg_form => res.json(log_reg_form))
-//                     .catch(err => res.json(err))
-//             }
-//         })
-
-// })
-
-
-// app.post('/login', (req, res) => {
-//     const { email, password } = req.body;
-//     FormDataModel.findOne({ email: email })
-//         .then(user => {
-//             if (user) {
-
-//                 if (user.password === password) {
-//                     res.json("Success");
-//                 }
-//                 else {
-//                     res.json("Wrong password");
-//                 }
-//             }
-
-//             else {
-//                 res.json("No records found! ");
-//             }
-//         })
-// })
-
-
-
-app.listen(5000, () => {
-    console.log("server connect successful")
-});
+};

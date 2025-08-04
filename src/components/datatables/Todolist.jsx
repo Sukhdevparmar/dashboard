@@ -5,7 +5,6 @@ const PostList = () => {
   const [page, setPage] = useState(1)
   const { data: posts, isLoading, isFetching } = useListPostsQuery(page)
 
-
   if (isLoading) {
     return <div>Loading</div>
   }

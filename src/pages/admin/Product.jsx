@@ -1,4 +1,3 @@
-import React from 'react'
 import '../../style/Admin.css'
 const Product = () => {
   return (

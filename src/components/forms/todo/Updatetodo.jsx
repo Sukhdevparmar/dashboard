@@ -38,13 +38,13 @@ const Updatetodo = () => {
 
             <div className='mt-5 todo form'>
                 <h2>Update Product</h2>
-                <form className="product-form" onSubmit={updateProductSubmit}>
-                    <input type="text" name="currentTitle" placeholder="Current Title" value={updateProduct.currentTitle} onChange={handleUpdateChange} />
-                    <input type="text" name="currentState" placeholder="Current state" value={updateProduct.currentState} onChange={handleUpdateChange} />
+                <form className="product-form mb-3 me-5" onSubmit={updateProductSubmit}>
+                    <input type="text"  className='form-control' name="currentTitle" placeholder="Current Title" value={updateProduct.currentTitle} onChange={handleUpdateChange} />
+                    <input type="text"  className='form-control' name="currentState" placeholder="Current state" value={updateProduct.currentState} onChange={handleUpdateChange} />
 
-                    <input type="text" name="newTitle" placeholder="New Title" value={updateProduct.newTitle} onChange={handleUpdateChange} />
-                    <input type="text" name="newState" placeholder="New State" value={updateProduct.newState} onChange={handleUpdateChange} />
-                    <input type="text" name="newPrice" placeholder="New Price" value={updateProduct.newPrice} onChange={handleUpdateChange} />
+                    <input type="text"  className='form-control' name="newTitle" placeholder="New Title" value={updateProduct.newTitle} onChange={handleUpdateChange} />
+                    <input type="text"  className='form-control' name="newState" placeholder="New State" value={updateProduct.newState} onChange={handleUpdateChange} />
+                    <input type="text"  className='form-control' name="newPrice" placeholder="New Price" value={updateProduct.newPrice} onChange={handleUpdateChange} />
                     <br />
                     <button className='btn' type="submit">Update Product</button>
                 </form>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useAddPostMutation } from '../../../store/admin/todo/api';
 
 const TodoApp = () => {
@@ -45,18 +45,20 @@ const TodoApp = () => {
 
     return (
         <div>
-            <div className='mt-5 todo form'>
+            <div className='mt-5  todo form'>
                 <h2>Add New Product</h2>
                 <form className="product-form" onSubmit={addProduct}>
-                    <input type="text" name="title" placeholder="Product Title" value={title} onChange={handleInputChange} required />
+                    <div className='mb-3 me-5'>
+                    <input type="text" name="title" className='form-control' placeholder="Product Title" value={title} onChange={handleInputChange} required />
                     {forms.map((newproduct, index) => (
-                        <div key={index} className="form-block">
-                            <input type="text" name="state" placeholder="Product state" value={newproduct.state} onChange={(e) => handleFormChange(index, e)} required />
-                            <input type="number" name="price" placeholder="Product Price" value={newproduct.price} onChange={(e) => handleFormChange(index, e)} required />
+                        <div key={index} className="form-block mb-3">
+                            <input type="text" name="state"  className='form-control' placeholder="Product state" value={newproduct.state} onChange={(e) => handleFormChange(index, e)} required />
+                            <input type="number" name="price"  className='form-control' placeholder="Product Price" value={newproduct.price} onChange={(e) => handleFormChange(index, e)} required />
                         </div>
                     ))}
                     <button className='btn' type="submit">Add Product</button>
                     <button className='btn ms-3' onClick={addstate}>add state</button>
+                    </div>
                 </form>
             </div>
         </div>
