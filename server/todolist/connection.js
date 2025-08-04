@@ -1,6 +1,9 @@
 const { MongoClient } = require('mongodb');
-const url = 'mongodb://localhost:27017';
-const database = 'bashboard';
+
+require('dotenv').config();
+
+const url = process.env.MONGO_URI;
+const database = process.env.DB_NAME;
 
 async function dbconnection() {
     const client = new MongoClient(url);

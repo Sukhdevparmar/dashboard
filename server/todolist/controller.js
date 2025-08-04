@@ -70,12 +70,12 @@ app.put('/update/_title', async (req, res) => {
 
 
 
-app.delete('/delete/_title&_state', async (req, res) => {
+app.delete('/delete/_title', async (req, res) => {
 
     const db = await dbconnection();
     const collection = db.collection('products');
-    const { deleteTitle,deleteState } = req.body;
-    const result = await collection.deleteOne({ title: deleteTitle,state: deleteState  });
+    const { deleteTitle } = req.body;
+    const result = await collection.deleteOne({ title: deleteTitle });
 
     if (result.deletedCount > 0) {
         res.json({ success: true, message: "Product deleted successfully" });
